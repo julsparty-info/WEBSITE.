@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --negro: #080810;
+    --negro2: #0d0d1a;
+    --violeta: #9B30FF;
+    --violeta-claro: #C97DFF;
+    --violeta-dark: #6B0FD4;
+    --rojo: #FF2D55;
+    --plateado: #C8C8D8;
+    --plateado-claro: #E8E8F0;
+    --blanco: #FFFFFF;
+    --texto-gris: #A0A0B8;
+    --glow-violeta: 0 0 30px rgba(155,48,255,0.5), 0 0 60px rgba(155,48,255,0.2);
+    --glow-rojo: 0 0 20px rgba(255,45,85,0.6);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--negro);
+    color: var(--blanco);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── PARTÍCULAS ── */
+  .particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: var(--glow-violeta); }
+    50% { box-shadow: 0 0 50px rgba(155,48,255,0.8), 0 0 100px rgba(155,48,255,0.3); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes glitter-flash {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+  @keyframes rotate-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes border-glow {
+    0%, 100% { border-color: rgba(155,48,255,0.3); }
+    50% { border-color: rgba(155,48,255,0.9); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; width: 100%;
+    z-index: 100;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(8,8,16,0.95), transparent);
+    backdrop-filter: blur(10px);
+  }
+  .logo {
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    background: linear-gradient(135deg, var(--violeta-claro), var(--rojo), var(--plateado));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nav-btn {
+    background: linear-gradient(135deg, var(--violeta), var(--violeta-dark));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 4px 20px rgba(155,48,255,0.5);
+    transition: all 0.3s ease;
+  }
+  .nav-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(155,48,255,0.7);
+  }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 1.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(155,48,255,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255,45,85,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 20% 20%, rgba(100,20,200,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+  }
+  .orb1 { width: 400px; height: 400px; background: rgba(155,48,255,0.12); top: -100px; left: -100px; animation: float 8s ease-in-out infinite; }
+  .orb2 { width: 300px; height: 300px; background: rgba(255,45,85,0.08); bottom: -50px; right: -50px; animation: float 10s ease-in-out infinite reverse; }
+
+  .badge-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(155,48,255,0.15);
+    border: 1px solid rgba(155,48,255,0.4);
+    border-radius: 50px;
+    padding: 0.4rem 1rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--violeta-claro);
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 0.8s ease both;
+    animation-border: border-glow 2s ease infinite;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--rojo);
+    border-radius: 50%;
+    animation: glitter-flash 1.5s ease infinite;
+    box-shadow: var(--glow-rojo);
+  }
+
+  .hero-title {
+    font-size: clamp(2.4rem, 10vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.2rem;
+    animation: fadeInUp 0.8s ease 0.2s both;
+  }
+  .hero-title .line1 { display: block; color: var(--blanco); }
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--violeta-claro) 0%, var(--rojo) 50%, var(--plateado) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite, fadeInUp 0.8s ease 0.2s both;
+  }
+  .hero-sub {
+    font-size: clamp(0.95rem, 3vw, 1.15rem);
+    color: var(--texto-gris);
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    font-weight: 400;
+    line-height: 1.7;
+    animation: fadeInUp 0.8s ease 0.4s both;
+  }
+  .hero-sub strong { color: var(--plateado-claro); font-weight: 600; }
+
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    align-items: center;
+    animation: fadeInUp 0.8s ease 0.6s both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: linear-gradient(135deg, var(--violeta) 0%, var(--violeta-dark) 100%);
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 50px;
+    padding: 1rem 2rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(155,48,255,0.5), 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+    transition: all 0.3s ease;
+    animation: pulse-glow 3s ease infinite;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+  }
+  .btn-primary:hover::before { left: 100%; }
+  .btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 50px rgba(155,48,255,0.7), 0 4px 15px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+  .btn-primary:active { transform: translateY(-1px) scale(0.99); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--plateado-claro);
+    text-decoration: none;
+    border: 1px solid rgba(200,200,216,0.3);
+    border-radius: 50px;
+    padding: 0.85rem 1.8rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .btn-secondary:hover {
+    border-color: var(--violeta-claro);
+    color: var(--violeta-claro);
+    box-shadow: 0 0 20px rgba(155,48,255,0.2);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 3rem;
+    animation: fadeInUp 0.8s ease 0.8s both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--violeta-claro), var(--plateado));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    color: var(--texto-gris);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+  .stat-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(155,48,255,0.3);
+    align-self: center;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .section-tag {
+    display: inline-block;
+    background: rgba(155,48,255,0.12);
+    border: 1px solid rgba(155,48,255,0.35);
+    color: var(--violeta-claro);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 6vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--blanco);
+    margin-bottom: 0.8rem;
+  }
+  .section-title .accent {
+    background: linear-gradient(135deg, var(--violeta-claro), var(--rojo));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .section-desc {
+    color: var(--texto-gris);
+    font-size: 0.95rem;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ── SERVICIOS ── */
+  #servicios {
+    padding: 5rem 1.5rem;
+    position: relative;
+  }
+  #servicios::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, rgba(155,48,255,0.5));
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    background: linear-gradient(135deg, rgba(20,10,40,0.9) 0%, rgba(13,13,26,0.95) 100%);
+    border: 1px solid rgba(155,48,255,0.15);
+    border-radius: 20px;
+    padding: 1.4rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(155,48,255,0.6), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .service-card:hover {
+    border-color: rgba(155,48,255,0.5);
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 20px 50px rgba(155,48,255,0.2), 0 0 30px rgba(155,48,255,0.1);
+  }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-card.featured {
+    grid-column: span 2;
+    border-color: rgba(255,45,85,0.3);
+    background: linear-gradient(135deg, rgba(40,5,20,0.95) 0%, rgba(20,5,30,0.95) 100%);
+  }
+  .service-card.featured:hover {
+    border-color: rgba(255,45,85,0.6);
+    box-shadow: 0 20px 50px rgba(255,45,85,0.2);
+  }
+
+  .service-icon {
+    font-size: 1.6rem;
+    margin-bottom: 0.6rem;
+    display: block;
+    line-height: 1;
+    filter: drop-shadow(0 0 8px rgba(155,48,255,0.5));
+  }
+  .service-name {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--blanco);
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .service-desc {
+    font-size: 0.72rem;
+    color: var(--texto-gris);
+    line-height: 1.5;
+  }
+  .service-tag {
+    display: inline-block;
+    background: rgba(155,48,255,0.2);
+    color: var(--violeta-claro);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    margin-top: 0.6rem;
+  }
+  .service-card.featured .service-tag {
+    background: rgba(255,45,85,0.2);
+    color: #FF6B8A;
+  }
+
+  /* ── ELEVÁ ── */
+  #eleva {
+    padding: 5rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .eleva-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(155,48,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .eleva-content {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .eleva-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .eleva-item {
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    padding: 1.2rem;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+  }
+  .eleva-item:hover {
+    border-color: rgba(155,48,255,0.3);
+    background: rgba(155,48,255,0.05);
+  }
+  .eleva-icon {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 6px rgba(155,48,255,0.5));
+  }
+  .eleva-text h4 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--blanco);
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .eleva-text p {
+    font-size: 0.72rem;
+    color: var(--texto-gris);
+    line-height: 1.5;
+  }
+
+  .big-quote {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    position: relative;
+    margin-top: 3rem;
+  }
+  .big-quote::before {
+    content: '"';
+    position: absolute;
+    top: -10px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 6rem;
+    color: rgba(155,48,255,0.15);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .big-quote p {
+    font-size: clamp(1.1rem, 4vw, 1.5rem);
+    font-weight: 700;
+    color: var(--plateado-claro);
+    line-height: 1.4;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .big-quote span {
+    background: linear-gradient(135deg, var(--violeta-claro), var(--rojo));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── EVENTOS ── */
+  #eventos {
+    padding: 5rem 1.5rem;
+  }
+  .eventos-scroll {
+    display: flex;
+    gap: 0.8rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .eventos-scroll::-webkit-scrollbar { display: none; }
+  .evento-chip {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, rgba(20,10,40,0.9), rgba(13,13,26,0.95));
+    border: 1px solid rgba(155,48,255,0.2);
+    border-radius: 20px;
+    padding: 1.4rem 1.2rem;
+    min-width: 110px;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .evento-chip:hover, .evento-chip.active {
+    border-color: var(--violeta);
+    background: linear-gradient(135deg, rgba(155,48,255,0.15), rgba(100,10,200,0.1));
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(155,48,255,0.25);
+  }
+  .evento-emoji { font-size: 1.8rem; display: block; }
+  .evento-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--plateado);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+
+  /* ── DIFERENCIAL ── */
+  #diferencial {
+    padding: 5rem 1.5rem;
+    background: linear-gradient(180deg, transparent 0%, rgba(155,48,255,0.04) 50%, transparent 100%);
+  }
+  .dif-list {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .dif-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+  }
+  .dif-item:hover {
+    border-color: rgba(155,48,255,0.3);
+    transform: translateX(4px);
+  }
+  .dif-num {
+    font-size: 2rem;
+    font-weight: 900;
+    color: rgba(155,48,255,0.25);
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 2rem;
+  }
+  .dif-content h4 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--blanco);
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .dif-content p {
+    font-size: 0.78rem;
+    color: var(--texto-gris);
+    line-height: 1.6;
+  }
+
+  /* ── FOTOS ── */
+  #galeria { padding: 5rem 1.5rem; }
+  .gallery-hint {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+  .photo-box {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    border: 1px solid rgba(155,48,255,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s ease;
+  }
+  .photo-box:nth-child(1) { background: linear-gradient(135deg, rgba(155,48,255,0.2), rgba(100,10,200,0.1)); }
+  .photo-box:nth-child(2) { background: linear-gradient(135deg, rgba(255,45,85,0.15), rgba(100,10,50,0.1)); }
+  .photo-box:nth-child(3) { background: linear-gradient(135deg, rgba(100,50,200,0.15), rgba(50,10,100,0.1)); }
+  .photo-box:nth-child(4) { background: linear-gradient(135deg, rgba(200,200,220,0.08), rgba(80,80,120,0.05)); grid-column: span 2; aspect-ratio: 2; }
+  .photo-box:nth-child(5) { background: linear-gradient(135deg, rgba(255,45,85,0.12), rgba(155,48,255,0.08)); }
+  .photo-box:hover {
+    border-color: rgba(155,48,255,0.6);
+    transform: scale(1.02);
+    box-shadow: 0 10px 30px rgba(155,48,255,0.2);
+  }
+  .photo-icon { font-size: 1.5rem; }
+  .photo-label { font-size: 0.62rem; font-weight: 700; color: var(--texto-gris); text-transform: uppercase; letter-spacing: 0.08em; text-align: center; padding: 0 0.5rem; }
+  .ig-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    background: linear-gradient(135deg, rgba(155,48,255,0.1), rgba(255,45,85,0.1));
+    border: 1px solid rgba(155,48,255,0.2);
+    border-radius: 50px;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--plateado);
+  }
+  .ig-badge span { color: var(--violeta-claro); }
+
+  /* ── TESTIMONIOS ── */
+  #testimonios { padding: 5rem 1.5rem; }
+  .testimonios-list {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .testimonio {
+    background: linear-gradient(135deg, rgba(20,10,40,0.8), rgba(13,13,26,0.9));
+    border: 1px solid rgba(155,48,255,0.15);
+    border-radius: 20px;
+    padding: 1.5rem;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  .testimonio::before {
+    content: '★★★★★';
+    display: block;
+    font-size: 0.8rem;
+    color: #FFD700;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.1em;
+    filter: drop-shadow(0 0 6px rgba(255,215,0,0.5));
+  }
+  .testimonio:hover {
+    border-color: rgba(155,48,255,0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(155,48,255,0.15);
+  }
+  .testi-text {
+    font-size: 0.85rem;
+    color: var(--plateado);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .testi-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    border: 2px solid rgba(155,48,255,0.4);
+  }
+  .av1 { background: linear-gradient(135deg, #6B0FD4, #9B30FF); }
+  .av2 { background: linear-gradient(135deg, #FF2D55, #FF6B8A); }
+  .av3 { background: linear-gradient(135deg, #3A3A5C, #6B6BA0); }
+  .testi-name { font-size: 0.8rem; font-weight: 700; color: var(--blanco); }
+  .testi-event { font-size: 0.68rem; color: var(--texto-gris); }
+
+  /* ── CTA FINAL ── */
+  #cta {
+    padding: 6rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 50%, rgba(155,48,255,0.15) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 30% 80%, rgba(255,45,85,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .cta-border {
+    position: absolute;
+    inset: 0;
+    border-top: 1px solid rgba(155,48,255,0.2);
+    border-bottom: 1px solid rgba(155,48,255,0.2);
+    pointer-events: none;
+  }
+  .cta-badge {
+    display: inline-block;
+    background: rgba(255,45,85,0.15);
+    border: 1px solid rgba(255,45,85,0.4);
+    color: #FF6B8A;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    animation: glitter-flash 2s ease infinite;
+  }
+  .cta-title {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .cta-title .line1 { color: var(--blanco); display: block; }
+  .cta-title .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--violeta-claro), var(--rojo));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .cta-sub {
+    color: var(--texto-gris);
+    font-size: 0.9rem;
+    max-width: 380px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+  .urgency-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255,45,85,0.1);
+    border: 1px solid rgba(255,45,85,0.25);
+    color: #FF6B8A;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.4rem 0.9rem;
+    border-radius: 50px;
+    margin-top: 1.5rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: rgba(5,5,12,0.95);
+    border-top: 1px solid rgba(155,48,255,0.15);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-size: 1.6rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--violeta-claro), var(--rojo), var(--plateado));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+  .footer-slogan {
+    font-size: 0.75rem;
+    color: var(--texto-gris);
+    margin-bottom: 1.2rem;
+    font-style: italic;
+  }
+  .footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .social-btn {
+    background: rgba(155,48,255,0.1);
+    border: 1px solid rgba(155,48,255,0.25);
+    color: var(--violeta-claro);
+    border-radius: 50px;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .social-btn:hover {
+    background: rgba(155,48,255,0.2);
+    border-color: var(--violeta);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(155,48,255,0.3);
+  }
+  .footer-copy {
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── DIVIDERS ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 400px;
+    margin: 0 auto 3rem;
+  }
+  .divider-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(155,48,255,0.4), transparent); }
+  .divider-star { color: var(--violeta-claro); font-size: 0.7rem; }
+
+  /* ── GLITTER DOTS ── */
+  .glitter-container { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .g-dot {
+    position: absolute;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    animation: glitter-flash linear infinite;
+  }
+
+  /* ── SCROLL CTA FLOAT ── */
+  .float-cta {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99;
+    transition: opacity 0.3s ease;
+  }
+  .float-cta .btn-primary {
+    font-size: 0.8rem;
+    padding: 0.8rem 1.6rem;
+    box-shadow: 0 8px 40px rgba(155,48,255,0.6), 0 0 0 1px rgba(155,48,255,0.3);
+  }
+</style>
+</head>
+<body>
+
+<!-- Fondo partículas -->
+<div class="particles" id="particles"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">JULS PARTY ✦</div>
+  <button class="nav-btn" onclick="openWhatsapp()">Reservar ahora</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="glitter-container" id="glitter"></div>
+
+  <div class="badge-hero">
+    <span class="badge-dot"></span>
+    Zona Norte, Buenos Aires
+  </div>
+
+  <h1 class="hero-title">
+    <span class="line1">Tu evento merece</span>
+    <span class="line2">brillar de verdad</span>
+  </h1>
+
+  <p class="hero-sub">
+    Experiencias únicas, <strong>instagrameables</strong> y memorables.<br>
+    De cumpleaños íntimos a fiestas corporativas épicas.
+  </p>
+
+  <div class="btn-group">
+    <button class="btn-primary" onclick="openWhatsapp()">
+      ✦ Reservar por WhatsApp
+    </button>
+    <button class="btn-secondary" onclick="scrollToServices()">
+      Ver servicios ↓
+    </button>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">500+</span>
+      <span class="stat-label">Eventos</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num">5★</span>
+      <span class="stat-label">Rating</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Instagrameable</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-header">
+    <div class="section-tag">✦ Lo que hacemos</div>
+    <h2 class="section-title">Servicios que <span class="accent">roban cámara</span></h2>
+    <p class="section-desc">Cada stand, cada detalle, pensado para que tus invitados no paren de sacarse fotos.</p>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-star">✦</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card featured">
+      <span class="service-icon">✨</span>
+      <div class="service-name">Stand Glitter Party</div>
+      <p class="service-desc">Un espacio pensado para que los invitados se acerquen, se lookeen, se llenen de brillo y se diviertan. Incluye una puesta completa con: estructura, carteles neón, luz UV, telas y cortinas iridiscentes, espejos, deco brillante, mantel holográfico, aro de luz y materiales. Un rincón #TotalGlow, perfecto para fotos y momentos únicos.</p>
+      <span class="service-tag">🔥 El más pedido</span>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">💎</span>
+      <div class="service-name">Glitter Móvil</div>
+      <p class="service-desc">Los invitados serán lookeados por nuestras maquilladoras, que recorren todo el evento con un glitter móvil luminoso. Maquillamos en la pista, mientras bailan, en la barra, en las mesas… donde estén. Una propuesta dinámica y muy divertida, donde nadie se queda sin brillar.</p>
+      <span class="service-tag">Movilidad total</span>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">🌈</span>
+      <div class="service-name">Stand Flúor/Neón Fest</div>
+      <p class="service-desc">Glitter y maquillaje flúor para el rostro y cuerpo que brillan con luz UV ✨ Un efecto visual único que hace que todo el evento se ilumine en la oscuridad y se transforme en una experiencia glow.</p>
+      <span class="service-tag">Efecto UV</span>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">🦋</span>
+      <div class="service-name">Alas LED</div>
+      <p class="service-desc">100% bonificadas contratando cualquier servicio. Sumá impacto y show a tu evento ✨ Tienen 3 metros de ancho por 1,45 m de alto, con más de 210 luces blancas y varas telescópicas regulables. Ideales para destacar a la homenajeada/o y sorprender a todos los invitados.</p>
+      <span class="service-tag">Espectacular</span>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">🎨</span>
+      <div class="service-name">Fábrica de Tattoos</div>
+      <p class="service-desc">Diseñamos los tattoos que desees, son 100% personalizados: podés elegir frases, nombres, fotos, memes, etc. ¡Lo que quieras! Es un detalle original que tus invitados se llevan puesto.</p>
+      <span class="service-tag">Arte corporal</span>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">💨</span>
+      <div class="service-name">Stand de Tattoos con Aerógrafo</div>
+      <p class="service-desc">Técnica profesional de aerógrafo para tattoos temporales de otro nivel. Resultado impresionante.</p>
+      <span class="service-tag">Alta definición</span>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">📞</span>
+      <div class="service-name">Teléfonos Vintage de los Recuerdos</div>
+      <p class="service-desc">Audio guest book retro. Tus invitados graban mensajes de voz que quedan para siempre.</p>
+      <span class="service-tag">Recuerdo único</span>
+    </div>
+
+    <div class="service-card featured">
+      <span class="service-icon">🔮</span>
+      <div class="service-name">Stand de Tarot</div>
+      <p class="service-desc">Stand de tarot profesional. Lectura de cartas que genera conversación, misterio y una experiencia que nadie espera pero todos recuerdan.</p>
+      <span class="service-tag">🔮 Diferencial total</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ELEVÁ TU EVENTO -->
+<section id="eleva">
+  <div class="eleva-bg"></div>
+  <div class="eleva-content">
+    <div class="section-header">
+      <div class="section-tag">✦ ¿Por qué importa?</div>
+      <h2 class="section-title">El detalle que <span class="accent">lo cambia todo</span></h2>
+    </div>
+
+    <div class="eleva-grid">
+      <div class="eleva-item">
+        <span class="eleva-icon">📸</span>
+        <div class="eleva-text">
+          <h4>Contenido que viraliza</h4>
+          <p>Cada stand es un set de fotos. Tus invitados van a postear solos.</p>
+        </div>
+      </div>
+      <div class="eleva-item">
+        <span class="eleva-icon">💬</span>
+        <div class="eleva-text">
+          <h4>Conversación asegurada</h4>
+          <p>Rompe el hielo y activa la energía desde la primera hora.</p>
+        </div>
+      </div>
+      <div class="eleva-item">
+        <span class="eleva-icon">🏆</span>
+        <div class="eleva-text">
+          <h4>Eventos que se recuerdan</h4>
+          <p>La diferencia entre una fiesta normal y una que se cuenta por años.</p>
+        </div>
+      </div>
+      <div class="eleva-item">
+        <span class="eleva-icon">🎯</span>
+        <div class="eleva-text">
+          <h4>100% personalizable</h4>
+          <p>Cada servicio se adapta a tu temática, colores y estilo.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="big-quote">
+      <p>No es solo una fiesta.<br>Es <span>una experiencia que se siente</span> diferente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIPOS DE EVENTOS -->
+<section id="eventos">
+  <div class="section-header">
+    <div class="section-tag">✦ Para quién</div>
+    <h2 class="section-title">Cada evento es <span class="accent">especial</span></h2>
+    <p class="section-desc">Trabajamos con todo tipo de celebraciones, siempre al 100%.</p>
+  </div>
+
+  <div class="eventos-scroll">
+    <div class="evento-chip active">
+      <span class="evento-emoji">🎂</span>
+      <span class="evento-label">Cumpleaños</span>
+    </div>
+    <div class="evento-chip">
+      <span class="evento-emoji">💜</span>
+      <span class="evento-label">15 años</span>
+    </div>
+    <div class="evento-chip">
+      <span class="evento-emoji">✡️</span>
+      <span class="evento-label">Bat Mitzvah</span>
+    </div>
+    <div class="evento-chip">
+      <span class="evento-emoji">✡️</span>
+      <span class="evento-label">Bar Mitzvah</span>
+    </div>
+    <div class="evento-chip">
+      <span class="evento-emoji">💍</span>
+      <span class="evento-label">Casamiento</span>
+    </div>
+    <div class="evento-chip">
+      <span class="evento-emoji">🏢</span>
+      <span class="evento-label">Corporativo</span>
+    </div>
+    <div class="evento-chip">
+      <span class="evento-emoji">🎉</span>
+      <span class="evento-label">Fiesta privada</span>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAL -->
+<section id="diferencial">
+  <div class="section-header">
+    <div class="section-tag">✦ Por qué nosotros</div>
+    <h2 class="section-title">El <span class="accent">Juls effect</span></h2>
+  </div>
+
+  <div class="dif-list">
+    <div class="dif-item">
+      <div class="dif-num">01</div>
+      <div class="dif-content">
+        <h4>Artistas profesionales</h4>
+        <p>No mandamos principiantes. Todos nuestros artistas tienen experiencia real en eventos premium.</p>
+      </div>
+    </div>
+    <div class="dif-item">
+      <div class="dif-num">02</div>
+      <div class="dif-content">
+        <h4>Materiales de primera</h4>
+        <p>Glitter cosmético certificado, tintas seguras y productos que cuidan la piel de tus invitados.</p>
+      </div>
+    </div>
+    <div class="dif-item">
+      <div class="dif-num">03</div>
+      <div class="dif-content">
+        <h4>Estética que vende sola</h4>
+        <p>Nuestros stands son Instagram-ready. Cuidan la foto tanto como la experiencia.</p>
+      </div>
+    </div>
+    <div class="dif-item">
+      <div class="dif-num">04</div>
+      <div class="dif-content">
+        <h4>Puntuales y comprometidos</h4>
+        <p>Llegamos antes, nos quedamos hasta el final y dejamos todo impecable. Sin excusas.</p>
+      </div>
+    </div>
+    <div class="dif-item">
+      <div class="dif-num">05</div>
+      <div class="dif-content">
+        <h4>Asesoría incluida</h4>
+        <p>Te ayudamos a elegir el combo ideal para tu evento, tu presupuesto y tus invitados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- TESTIMONIOS -->
+<section id="testimonios">
+  <div class="section-header">
+    <div class="section-tag">✦ Lo que dicen</div>
+    <h2 class="section-title">Reviews que <span class="accent">lo dicen todo</span></h2>
+  </div>
+
+  <div class="testimonios-list">
+    <div class="testimonio">
+      <p class="testi-text">"Contratamos el servicio de Glitter Party y el teléfono de los recuerdos para los 15 de mi hija y fue un éxito total. Las fotos quedaron increíbles y los chicos no paraban de hacer fila en el stand. ¡Ya les avisé que los quiero para mi casamiento!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar av1">MG</div>
+        <div>
+          <div class="testi-name">María G.</div>
+          <div class="testi-event">15 años — Pilar, Zona Norte</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonio">
+      <p class="testi-text">"Para nuestra fiesta de fin de año, queríamos algo diferente, les contratamos el stand de glitter + glitter movil, y el stand de tarot. ¡Muy bueno! El stand de Tarot fue una locura — todos hablaban de eso al final de la noche. La empresa quedó contentísima."</p>
+      <div class="testi-author">
+        <div class="testi-avatar av2">SR</div>
+        <div>
+          <div class="testi-name">Santiago R.</div>
+          <div class="testi-event">Evento corporativo — San Isidro</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonio">
+      <p class="testi-text">"El Stand Glitter party + flúor/Neon en mi cumple fue lo más! Los super recomiendo. Siempre estuvieron atentas a todo, ¡no quedó nadie sin pintar!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar av3">LP</div>
+        <div>
+          <div class="testi-name">Luna P.</div>
+          <div class="testi-event">Cumpleaños — Nordelta</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-border"></div>
+
+  <div class="cta-badge">⚡ Lugares limitados por fecha</div>
+
+  <h2 class="cta-title">
+    <span class="line1">Tu evento, en otro nivel.</span>
+    <span class="line2">¿Arrancamos?</span>
+  </h2>
+
+  <p class="cta-sub">
+    Consultá disponibilidad, arma tu combo ideal y reservá tu fecha antes de que se llene.
+  </p>
+
+  <button class="btn-primary" onclick="openWhatsapp()" style="font-size:1rem; padding:1.1rem 2.5rem;">
+    ✦ Reservar por WhatsApp
+  </button>
+
+  <div style="margin-top: 1rem; display:flex; gap:0.8rem; justify-content:center; flex-wrap:wrap;">
+    <a class="btn-secondary" href="https://www.instagram.com/juls.party" style="display:inline-flex">
+      Ver portfolio en Instagram →
+    </a>
+    <a class="btn-secondary" href="https://www.tiktok.com/@juls.partyy" target="_blank" style="display:inline-flex">
+      🎵 Ver TikTok →
+    </a>
+  </div>
+
+  <div class="urgency-badge">
+    🔴 &nbsp;Fechas de fin de año llenándose rápido
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">JULS PARTY ✦</div>
+  <div class="footer-slogan">"Donde cada fiesta se convierte en leyenda"</div>
+
+  <div class="footer-social">
+    <a href="https://www.instagram.com/juls.party" class="social-btn">📸 @JULS.PARTY</a>
+    <a href="https://www.tiktok.com/@juls.partyy" target="_blank" class="social-btn">🎵 TikTok</a>
+    <button class="social-btn" onclick="openWhatsapp()">💬 WhatsApp</button>
+  </div>
+
+  <div class="footer-copy">
+    © 2026 Juls Party · Zona Norte, Buenos Aires · Servicios para eventos premium
+  </div>
+</footer>
+
+<!-- FLOAT CTA -->
+<div class="float-cta" id="floatCta" style="opacity:0; pointer-events:none;">
+  <button class="btn-primary" onclick="openWhatsapp()" style="font-size:0.78rem; padding:0.7rem 1.4rem; white-space:nowrap;">
+    ✦ Reservar por WhatsApp
+  </button>
+</div>
+
+<script>
+  function openWhatsapp() {
+    const msg = encodeURIComponent('Hola Juls! Me interesa uno de tus servicios para un evento ✨ Quería consultar disponibilidad y cotización.');
+    window.open('https://wa.me/5491169142047?text=' + msg, '_blank');
+  }
+
+  function scrollToServices() {
+    document.getElementById('servicios').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Partículas
+  function createParticles() {
+    const container = document.getElementById('particles');
+    const colors = ['rgba(155,48,255,', 'rgba(255,45,85,', 'rgba(200,200,220,', 'rgba(107,15,212,'];
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const size = Math.random() * 4 + 1;
+      p.style.cssText = `
+        width:${size}px; height:${size}px;
+        background:${color}${Math.random() * 0.8 + 0.2});
+        left:${Math.random() * 100}%;
+        animation-duration:${Math.random() * 15 + 10}s;
+        animation-delay:-${Math.random() * 15}s;
+        box-shadow:0 0 ${size*3}px ${color}0.6);
+      `;
+      container.appendChild(p);
+    }
+  }
+
+  // Glitter dots en hero
+  function createGlitter() {
+    const container = document.getElementById('glitter');
+    const colors = ['#9B30FF','#FF2D55','#C8C8D8','#C97DFF','#FFD700'];
+    for (let i = 0; i < 40; i++) {
+      const d = document.createElement('div');
+      d.className = 'g-dot';
+      d.style.cssText = `
+        width:${Math.random()*3+1}px; height:${Math.random()*3+1}px;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        left:${Math.random()*100}%;
+        top:${Math.random()*100}%;
+        box-shadow:0 0 6px currentColor;
+        animation-duration:${Math.random()*3+1.5}s;
+        animation-delay:-${Math.random()*3}s;
+      `;
+      container.appendChild(d);
+    }
+  }
+
+  // Float CTA on scroll
+  window.addEventListener('scroll', () => {
+    const floatCta = document.getElementById('floatCta');
+    const hero = document.getElementById('hero');
+    const cta = document.getElementById('cta');
+    const heroBottom = hero.getBoundingClientRect().bottom;
+    const ctaTop = cta.getBoundingClientRect().top;
+    const show = heroBottom < 0 && ctaTop > window.innerHeight;
+    floatCta.style.opacity = show ? '1' : '0';
+    floatCta.style.pointerEvents = show ? 'all' : 'none';
+  });
+
+  // Event chips interaction
+  document.querySelectorAll('.evento-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.evento-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+    });
+  });
+
+  createParticles();
+  createGlitter();
+</script>
+</body>
+</html>
